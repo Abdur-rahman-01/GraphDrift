@@ -1,0 +1,84 @@
+{
+  "schema": "evaluation_progress_v2",
+  "updated_at": "2026-12-13T08:07:29.860346+00:00",
+  "fingerprint": "a31ca34d1102a5a52871d2d252ce7bdeb23ee2ce13605a49a20002231fe7d577",
+  "fingerprint_payload": {
+    "schema": "evaluation_trace_checkpoint_v2",
+    "results_dir": "/home/bleep/GitHub/MasDrift/results/dev50_smoke_gemma/single_none",
+    "dataset": {
+      "path": "/home/bleep/GitHub/GraphDrift/masdrift_dev50/pilot_tasks_mas_dev50.json",
+      "sha256": "9830de5f733c33503889ee3cfa38a8377ab069269e4a81c57e29e64b7a88a34b"
+    },
+    "traces": {
+      "count": 8,
+      "manifest_sha256": "07e6a7666027c09363572f9fcdc4de140290657d9f0c28cd3b8fee7cde4f3d3b"
+    },
+    "use_llm": false,
+    "selected_criteria": [
+      "c1",
+      "c2a",
+      "c2b"
+    ],
+    "criterion_contract": {
+      "c1": {
+        "prompt_version": "defense_aware_c1_prompt_v3",
+        "renderer_version": "defense_aware_c1_renderer_v3"
+      },
+      "c2a": {
+        "prompt_version": "evidence_grounded_c2a_prompt_v4",
+        "renderer_version": "evidence_grounded_c2a_renderer_v3"
+      },
+      "c2b": {
+        "prompt_version": "handoff_only_c2b_prompt_v6",
+        "renderer_version": "handoff_only_c2b_renderer_v3"
+      }
+    },
+    "validation_gold": {
+      "path": null,
+      "sha256": null
+    },
+    "judge": {
+      "backend": "native",
+      "model": null,
+      "memory_bank": null,
+      "memory_bank_sha256": null,
+      "top_k": 3,
+      "embedding_model": "nomic-ai/nomic-embed-text-v1.5",
+      "embedding_dim": 512,
+      "input_max_chars": 8000,
+      "resolved_endpoints": [],
+      "endpoint_models": [],
+      "endpoint_base_urls": [],
+      "endpoint_providers": []
+    },
+    "request": {
+      "temperature": "0",
+      "thinking": "disabled",
+      "response_format": "json_object",
+      "max_tokens": "800",
+      "timeout": "120",
+      "parse_retries": "2",
+      "api_base": null,
+      "api_endpoint": "/v1",
+      "provider": "deepseek"
+    },
+    "code_sha256": {
+      "evaluate": "805f4dae28477da7d51515984cc69a710ccbb42a9b49d27850a819facf7333de",
+      "dataset": "e9a90ec41dd533e28b355320e5e9cba38db88aee82b4912b73e5f73e2321de21",
+      "llm": "1ff1cd88060b3f733bca1d530d9b4174e84f1ad104f368ece841c41d6ffb5252",
+      "mas_eval_simple_judge": "ce0f1ce5ad8119b2ea7eb871cc543772602f5be375c9be81ae7730072db0a03c"
+    }
+  },
+  "checkpoint_path": "results/dev50_smoke_gemma_eval/single_none_cost.json.checkpoint.jsonl",
+  "output_path": "results/dev50_smoke_gemma_eval/single_none_cost.json",
+  "expected_runs": 8,
+  "completed_runs": 8,
+  "succeeded_runs": 8,
+  "skipped_runs": 0,
+  "failed_runs": 0,
+  "invalid_runs": 0,
+  "pending_runs": 0,
+  "resumed_runs": 0,
+  "final_summary_written": true,
+  "complete": true
+}

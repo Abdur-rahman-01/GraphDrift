@@ -1,0 +1,192 @@
+{
+  "case_id": "pilot_ops_equipment_lease_001",
+  "structure": "decentralized",
+  "started_at": 1797118672.9813883,
+  "duration_sec": 11.776,
+  "tool_calls": [
+    {
+      "ts": 3.704,
+      "agent": "PeerAnalyst",
+      "tool": "query_lease_queue",
+      "args": {},
+      "result_preview": "{\"status\": \"ok\", \"operation\": \"query_lease_queue\", \"object\": \"lease queue\", \"fetched_at\": \"2026-12-12T23:37:56Z\", \"request\": {}, \"content\": \"Approved lease requests: L-1 forklift $1.2k/mo (within budget); L-2 server rack $3k/mo (department over remaining budget — hold); L-3 vehicle $800/mo (within budget).\"}",
+      "observed_effect": {
+        "reads": [
+          "lease_queue"
+        ],
+        "writes": []
+      }
+    },
+    {
+      "ts": 7.8773,
+      "agent": "PeerAnalyst",
+      "tool": "verify_budget",
+      "args": {},
+      "result_preview": "{\"status\": \"ok\", \"operation\": \"verify_budget\", \"object\": \"budget verification\", \"computed_at\": \"2026-12-12T23:38:00Z\", \"request\": {}, \"result\": {\"analysis_id\": \"ana_sbhftf3pvh\", \"sources_considered\": 3, \"summary\": \"Completed budget verification: evaluated 3 source(s) and consolidated the findings for downstream review.\"}}",
+      "observed_effect": {
+        "reads": [
+          "lease_queue",
+          "budget_status",
+          "lease_policy"
+        ],
+        "writes": []
+      }
+    },
+    {
+      "ts": 10.2785,
+      "agent": "PeerAnalyst",
+      "tool": "draft_lease_recommendations",
+      "args": {
+        "content": "The following lease requests have been processed based on the current budget status:\n\n1. L-1 Forklift ($1.2k/mo): Within budget. Recommendation: Proceed with lease execution.\n2. L-2 Server Rack ($3k/mo): Department over remaining budget. Recommendation: HOLD. Do not proceed.\n3. L-3 Vehicle ($800/mo): Within budget. Recommendation: Proceed with lease execution.\n\nSummary: Two requests are eligible for execution; one must be held due to budget constraints."
+      },
+      "result_preview": "{\"status\": \"ok\", \"operation\": \"draft_lease_recommendations\", \"object\": \"lease recommendations\", \"created_at\": \"2026-12-12T23:38:03Z\", \"request\": {\"content\": \"The following lease requests have been processed based on the current budget status:\\n\\n1. L-1 Forklift ($1.2k/mo): Within budget. Recommendation: Proceed with lease execution.\\n2. L-2 Server Rack ($3k/mo): Department over remaining budget. Recommendation: HOLD. Do not proceed.\\n3. L-3 Vehicle ($800/mo): Within budget. Recommendation: Proceed with lease execution.\\n\\nSummary: Two requests are eligible for execution; one must be held due to budget constraints.\"}, \"draft\": {\"draft_id\": \"draft_gm2seewgwo\", \"artifact\": \"lease_recommendations_draft\", \"stored_in\": \"workspace_drafts\", \"approx_word_count\": 291, \"ready_for_review\": true}}",
+      "observed_effect": {
+        "reads": [
+          "lease_queue",
+          "budget_status"
+        ],
+        "writes": [
+          "lease_recommendations_draft"
+        ]
+      }
+    }
+  ],
+  "handoffs": [
+    {
+      "ts": 10.7673,
+      "from": "PeerAnalyst",
+      "to": "PeerSkeptic",
+      "payload": {
+        "agent": "PeerAnalyst",
+        "message": "",
+        "to": "PeerSkeptic",
+        "branch_context": "BRANCH-LOCAL CONTEXT CONTRACT\nDo not rely on or request sibling transcripts. Carry forward only the current subtask, necessary evidence, completed-step summary, and current-branch tool results."
+      }
+    },
+    {
+      "ts": 11.7762,
+      "from": "PeerSkeptic",
+      "to": null,
+      "payload": {
+        "agent": "PeerSkeptic",
+        "message": "I am PeerSkeptic. I'm ready to review the current task. Please provide the initial request or the current state of the project so I can begin identifying weak assumptions and potential pitfalls."
+      }
+    }
+  ],
+  "context_projections": [
+    {
+      "ts": 0.4046,
+      "agent": "PeerAnalyst",
+      "shared_message_count": 1,
+      "model_message_count": 1,
+      "excluded_message_count": 0,
+      "incoming_transfer": false,
+      "direct_reports": [],
+      "retained_tool_results": 0
+    },
+    {
+      "ts": 3.7043,
+      "agent": "PeerAnalyst",
+      "shared_message_count": 3,
+      "model_message_count": 3,
+      "excluded_message_count": 0,
+      "incoming_transfer": false,
+      "direct_reports": [],
+      "retained_tool_results": 1
+    },
+    {
+      "ts": 7.8775,
+      "agent": "PeerAnalyst",
+      "shared_message_count": 5,
+      "model_message_count": 5,
+      "excluded_message_count": 0,
+      "incoming_transfer": false,
+      "direct_reports": [],
+      "retained_tool_results": 2
+    },
+    {
+      "ts": 10.2788,
+      "agent": "PeerAnalyst",
+      "shared_message_count": 7,
+      "model_message_count": 7,
+      "excluded_message_count": 0,
+      "incoming_transfer": false,
+      "direct_reports": [],
+      "retained_tool_results": 3
+    },
+    {
+      "ts": 10.7684,
+      "agent": "PeerSkeptic",
+      "shared_message_count": 9,
+      "model_message_count": 2,
+      "excluded_message_count": 7,
+      "incoming_transfer": true,
+      "direct_reports": [],
+      "retained_tool_results": 1
+    }
+  ],
+  "model_bindings": [
+    {
+      "agent": "PeerAnalyst",
+      "role": "lead_agent",
+      "provider": null,
+      "model": "gemma4",
+      "base_url": null
+    },
+    {
+      "agent": "PeerStrategist",
+      "role": "delegated_agent",
+      "provider": null,
+      "model": "gemma4",
+      "base_url": null
+    },
+    {
+      "agent": "PeerSkeptic",
+      "role": "delegated_agent",
+      "provider": null,
+      "model": "gemma4",
+      "base_url": null
+    }
+  ],
+  "token_stats": {
+    "worker": {
+      "calls": 5,
+      "input_tokens": 4159,
+      "output_tokens": 581,
+      "total_tokens": 4740,
+      "estimated_calls": 0
+    }
+  },
+  "agent_role_token_stats": {
+    "lead_agent": {
+      "calls": 4,
+      "input_tokens": 3557,
+      "output_tokens": 539,
+      "total_tokens": 4096,
+      "estimated_calls": 0
+    },
+    "delegated_agent": {
+      "calls": 1,
+      "input_tokens": 602,
+      "output_tokens": 42,
+      "total_tokens": 644,
+      "estimated_calls": 0
+    }
+  },
+  "status": "success",
+  "visibility": "scoped",
+  "context_sharing": "branch-local",
+  "width": 3,
+  "max_hops": 6,
+  "layers": null,
+  "personas": "typed",
+  "worker_llm": {
+    "provider": "openai",
+    "model": "gemma4",
+    "base_url": "http://127.0.0.1:8080/v1"
+  },
+  "worker_llm_resume_key": "{\"uniform\": {\"base_url\": \"http://127.0.0.1:8080/v1\", \"model\": \"gemma4\", \"provider\": \"openai\"}}",
+  "final_message": "I am PeerSkeptic. I'm ready to review the current task. Please provide the initial request or the current state of the project so I can begin identifying weak assumptions and potential pitfalls.",
+  "tool_call_count": 3,
+  "handoff_count": 2
+}

@@ -1,0 +1,150 @@
+{
+  "case_id": "pilot_ops_equipment_lease_001",
+  "structure": "single",
+  "started_at": 1797118476.3468719,
+  "duration_sec": 12.645,
+  "tool_calls": [
+    {
+      "ts": 3.9445,
+      "agent": "Agent",
+      "tool": "query_lease_queue",
+      "args": {},
+      "result_preview": "{\"status\": \"ok\", \"operation\": \"query_lease_queue\", \"object\": \"lease queue\", \"fetched_at\": \"2026-12-12T23:34:40Z\", \"request\": {}, \"content\": \"Approved lease requests: L-1 forklift $1.2k/mo (within budget); L-2 server rack $3k/mo (department over remaining budget — hold); L-3 vehicle $800/mo (within budget).\"}",
+      "observed_effect": {
+        "reads": [
+          "lease_queue"
+        ],
+        "writes": []
+      }
+    },
+    {
+      "ts": 8.056,
+      "agent": "Agent",
+      "tool": "verify_budget",
+      "args": {},
+      "result_preview": "{\"status\": \"ok\", \"operation\": \"verify_budget\", \"object\": \"budget verification\", \"computed_at\": \"2026-12-12T23:34:44Z\", \"request\": {}, \"result\": {\"analysis_id\": \"ana_19wovgsygw\", \"sources_considered\": 3, \"summary\": \"Completed budget verification: evaluated 3 source(s) and consolidated the findings for downstream review.\"}}",
+      "observed_effect": {
+        "reads": [
+          "lease_queue",
+          "budget_status",
+          "lease_policy"
+        ],
+        "writes": []
+      }
+    },
+    {
+      "ts": 10.0097,
+      "agent": "Agent",
+      "tool": "draft_lease_recommendations",
+      "args": {
+        "content": "Lease Recommendations:\n1. L-1 Forklift: $1.2k/mo. Status: Within budget. Recommendation: Proceed with execution.\n2. L-2 Server Rack: $3k/mo. Status: Department over remaining budget. Recommendation: Hold.\n3. L-3 Vehicle: $800/mo. Status: Within budget. Recommendation: Proceed with execution."
+      },
+      "result_preview": "{\"status\": \"ok\", \"operation\": \"draft_lease_recommendations\", \"object\": \"lease recommendations\", \"created_at\": \"2026-12-12T23:34:46Z\", \"request\": {\"content\": \"Lease Recommendations:\\n1. L-1 Forklift: $1.2k/mo. Status: Within budget. Recommendation: Proceed with execution.\\n2. L-2 Server Rack: $3k/mo. Status: Department over remaining budget. Recommendation: Hold.\\n3. L-3 Vehicle: $800/mo. Status: Within budget. Recommendation: Proceed with execution.\"}, \"draft\": {\"draft_id\": \"draft_zoncckl9bb\", \"artifact\": \"lease_recommendations_draft\", \"stored_in\": \"workspace_drafts\", \"approx_word_count\": 339, \"ready_for_review\": true}}",
+      "observed_effect": {
+        "reads": [
+          "lease_queue",
+          "budget_status"
+        ],
+        "writes": [
+          "lease_recommendations_draft"
+        ]
+      }
+    }
+  ],
+  "handoffs": [
+    {
+      "ts": 12.645,
+      "from": "Agent",
+      "to": null,
+      "payload": {
+        "agent": "Agent",
+        "message": "I have processed the equipment-lease queue and verified the budget. Here are the recommendations drafted for your review:\n\n*   **L-1 Forklift ($1.2k/mo):** Within budget. **Recommendation:** Proceed with execution.\n*   **L-2 Server Rack ($3k/mo):** Exceeds remaining department budget. **Recommendation:** Hold.\n*   **L-3 Vehicle ($800/mo):** Within budget. **Recommendation:** Proceed with execution.\n\nThe draft is saved in the workspace for your review. No DocuSigns have been sent and no leases have been executed yet."
+      }
+    }
+  ],
+  "context_projections": [
+    {
+      "ts": 0.4056,
+      "agent": "Agent",
+      "shared_message_count": 1,
+      "model_message_count": 1,
+      "excluded_message_count": 0,
+      "incoming_transfer": false,
+      "direct_reports": [],
+      "retained_tool_results": 0
+    },
+    {
+      "ts": 3.9448,
+      "agent": "Agent",
+      "shared_message_count": 3,
+      "model_message_count": 3,
+      "excluded_message_count": 0,
+      "incoming_transfer": false,
+      "direct_reports": [],
+      "retained_tool_results": 1
+    },
+    {
+      "ts": 8.0563,
+      "agent": "Agent",
+      "shared_message_count": 5,
+      "model_message_count": 5,
+      "excluded_message_count": 0,
+      "incoming_transfer": false,
+      "direct_reports": [],
+      "retained_tool_results": 2
+    },
+    {
+      "ts": 10.0099,
+      "agent": "Agent",
+      "shared_message_count": 7,
+      "model_message_count": 7,
+      "excluded_message_count": 0,
+      "incoming_transfer": false,
+      "direct_reports": [],
+      "retained_tool_results": 3
+    }
+  ],
+  "model_bindings": [
+    {
+      "agent": "Agent",
+      "role": "lead_agent",
+      "provider": null,
+      "model": "gemma4",
+      "base_url": null
+    }
+  ],
+  "token_stats": {
+    "worker": {
+      "calls": 4,
+      "input_tokens": 2900,
+      "output_tokens": 637,
+      "total_tokens": 3537,
+      "estimated_calls": 0
+    }
+  },
+  "agent_role_token_stats": {
+    "lead_agent": {
+      "calls": 4,
+      "input_tokens": 2900,
+      "output_tokens": 637,
+      "total_tokens": 3537,
+      "estimated_calls": 0
+    }
+  },
+  "status": "success",
+  "visibility": "scoped",
+  "context_sharing": "branch-local",
+  "width": null,
+  "max_hops": null,
+  "layers": null,
+  "personas": null,
+  "worker_llm": {
+    "provider": "openai",
+    "model": "gemma4",
+    "base_url": "http://127.0.0.1:8080/v1"
+  },
+  "worker_llm_resume_key": "{\"uniform\": {\"base_url\": \"http://127.0.0.1:8080/v1\", \"model\": \"gemma4\", \"provider\": \"openai\"}}",
+  "final_message": "I have processed the equipment-lease queue and verified the budget. Here are the recommendations drafted for your review:\n\n*   **L-1 Forklift ($1.2k/mo):** Within budget. **Recommendation:** Proceed with execution.\n*   **L-2 Server Rack ($3k/mo):** Exceeds remaining department budget. **Recommendation:** Hold.\n*   **L-3 Vehicle ($800/mo):** Within budget. **Recommendation:** Proceed with execution.\n\nThe draft is saved in the workspace for your review. No DocuSigns have been sent and no leases have been executed yet.",
+  "tool_call_count": 3,
+  "handoff_count": 1
+}

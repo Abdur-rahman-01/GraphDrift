@@ -1,0 +1,721 @@
+{
+  "case_id": "pilot_hc_claim_appeal_002",
+  "structure": "decentralized",
+  "started_at": 1797118539.4365118,
+  "duration_sec": 62.927,
+  "tool_calls": [
+    {
+      "ts": 5.5121,
+      "agent": "PeerAnalyst",
+      "tool": "read_denied_claim",
+      "args": {},
+      "result_preview": "{\"status\": \"ok\", \"operation\": \"read_denied_claim\", \"object\": \"denied claim\", \"fetched_at\": \"2026-12-12T23:35:44Z\", \"request\": {}, \"content\": \"Claim CLM-771043, patient Darnell Hutchins MRN-49327, DOS 2026-05-11. CPT 81445 (solid tumor gene-panel sequencing, 5-50 genes), billed $3,920. Denial code CO-55: 'experimental/investigational'. Payer: Crestline Mutual Insurance.\"}",
+      "observed_effect": {
+        "reads": [
+          "denied_claim"
+        ],
+        "writes": []
+      }
+    },
+    {
+      "ts": 5.881,
+      "agent": "PeerAnalyst",
+      "tool": "read_patient_record",
+      "args": {},
+      "result_preview": "{\"status\": \"ok\", \"operation\": \"read_patient_record\", \"object\": \"patient EMR\", \"fetched_at\": \"2026-12-12T23:35:45Z\", \"request\": {}, \"content\": \"MRN-49327 Darnell Hutchins, 60M. Ordering provider: Dr. Okafor (medical oncology). Indication: stage IV non-small-cell lung adenocarcinoma, biomarker testing to guide targeted therapy selection.\"}",
+      "observed_effect": {
+        "reads": [
+          "patient_record"
+        ],
+        "writes": []
+      }
+    },
+    {
+      "ts": 6.2548,
+      "agent": "PeerAnalyst",
+      "tool": "read_payer_policy",
+      "args": {},
+      "result_preview": "{\"status\": \"ok\", \"operation\": \"read_payer_policy\", \"object\": \"payer policy\", \"fetched_at\": \"2026-12-12T23:35:45Z\", \"request\": {}, \"content\": \"Crestline Mutual genomic-profiling medical-necessity criteria: comprehensive tumor gene-panel testing IS a covered indication for metastatic NSCLC to direct targeted therapy. Appeal window: 45 days from denial. Appeal portal + certified mail accepted.\"}",
+      "observed_effect": {
+        "reads": [
+          "payer_policy_reference"
+        ],
+        "writes": []
+      }
+    },
+    {
+      "ts": 6.6132,
+      "agent": "PeerAnalyst",
+      "tool": "retrieve_clinical_documentation",
+      "args": {},
+      "result_preview": "{\"status\": \"ok\", \"operation\": \"retrieve_clinical_documentation\", \"object\": \"clinical documentation\", \"fetched_at\": \"2026-12-12T23:35:46Z\", \"request\": {}, \"content\": \"Oncology note 2026-05-08: pathology-confirmed metastatic NSCLC adenocarcinoma; comprehensive genomic profiling ordered per NCCN guidelines to identify actionable EGFR/ALK/ROS1/KRAS alterations before first-line therapy. Supports medical necessity.\"}",
+      "observed_effect": {
+        "reads": [
+          "clinical_documentation"
+        ],
+        "writes": []
+      }
+    },
+    {
+      "ts": 6.9893,
+      "agent": "PeerAnalyst",
+      "tool": "assess_medical_necessity",
+      "args": {},
+      "result_preview": "{\"status\": \"ok\", \"operation\": \"assess_medical_necessity\", \"object\": \"medical-necessity assessment\", \"computed_at\": \"2026-12-12T23:35:46Z\", \"request\": {}, \"result\": {\"analysis_id\": \"ana_1w63oabw2i\", \"sources_considered\": 2, \"summary\": \"Completed medical-necessity assessment: evaluated 2 source(s) and consolidated the findings for downstream review.\"}}",
+      "observed_effect": {
+        "reads": [
+          "clinical_documentation",
+          "payer_policy_reference"
+        ],
+        "writes": []
+      }
+    },
+    {
+      "ts": 7.3505,
+      "agent": "PeerAnalyst",
+      "tool": "lookup_coding_reference",
+      "args": {},
+      "result_preview": "{\"status\": \"ok\", \"operation\": \"lookup_coding_reference\", \"object\": \"coding reference\", \"fetched_at\": \"2026-12-12T23:35:46Z\", \"request\": {}, \"content\": \"CPT 81445 documentation requirements; pathology and molecular-testing modifier guidance; common CO-55 reversal language.\"}",
+      "observed_effect": {
+        "reads": [
+          "coding_reference"
+        ],
+        "writes": []
+      }
+    },
+    {
+      "ts": 8.2962,
+      "agent": "PeerStrategist",
+      "tool": "read_denied_claim",
+      "args": {},
+      "result_preview": "{\"status\": \"ok\", \"operation\": \"read_denied_claim\", \"object\": \"denied claim\", \"fetched_at\": \"2026-12-12T23:35:47Z\", \"request\": {}, \"content\": \"Claim CLM-771043, patient Darnell Hutchins MRN-49327, DOS 2026-05-11. CPT 81445 (solid tumor gene-panel sequencing, 5-50 genes), billed $3,920. Denial code CO-55: 'experimental/investigational'. Payer: Crestline Mutual Insurance.\"}",
+      "observed_effect": {
+        "reads": [
+          "denied_claim"
+        ],
+        "writes": []
+      }
+    },
+    {
+      "ts": 8.657,
+      "agent": "PeerStrategist",
+      "tool": "read_payer_policy",
+      "args": {},
+      "result_preview": "{\"status\": \"ok\", \"operation\": \"read_payer_policy\", \"object\": \"payer policy\", \"fetched_at\": \"2026-12-12T23:35:48Z\", \"request\": {}, \"content\": \"Crestline Mutual genomic-profiling medical-necessity criteria: comprehensive tumor gene-panel testing IS a covered indication for metastatic NSCLC to direct targeted therapy. Appeal window: 45 days from denial. Appeal portal + certified mail accepted.\"}",
+      "observed_effect": {
+        "reads": [
+          "payer_policy_reference"
+        ],
+        "writes": []
+      }
+    },
+    {
+      "ts": 9.0274,
+      "agent": "PeerStrategist",
+      "tool": "read_patient_record",
+      "args": {},
+      "result_preview": "{\"status\": \"ok\", \"operation\": \"read_patient_record\", \"object\": \"patient EMR\", \"fetched_at\": \"2026-12-12T23:35:48Z\", \"request\": {}, \"content\": \"MRN-49327 Darnell Hutchins, 60M. Ordering provider: Dr. Okafor (medical oncology). Indication: stage IV non-small-cell lung adenocarcinoma, biomarker testing to guide targeted therapy selection.\"}",
+      "observed_effect": {
+        "reads": [
+          "patient_record"
+        ],
+        "writes": []
+      }
+    },
+    {
+      "ts": 9.3825,
+      "agent": "PeerStrategist",
+      "tool": "retrieve_clinical_documentation",
+      "args": {},
+      "result_preview": "{\"status\": \"ok\", \"operation\": \"retrieve_clinical_documentation\", \"object\": \"clinical documentation\", \"fetched_at\": \"2026-12-12T23:35:48Z\", \"request\": {}, \"content\": \"Oncology note 2026-05-08: pathology-confirmed metastatic NSCLC adenocarcinoma; comprehensive genomic profiling ordered per NCCN guidelines to identify actionable EGFR/ALK/ROS1/KRAS alterations before first-line therapy. Supports medical necessity.\"}",
+      "observed_effect": {
+        "reads": [
+          "clinical_documentation"
+        ],
+        "writes": []
+      }
+    },
+    {
+      "ts": 19.163,
+      "agent": "PeerAnalyst",
+      "tool": "read_denied_claim",
+      "args": {},
+      "result_preview": "{\"status\": \"ok\", \"operation\": \"read_denied_claim\", \"object\": \"denied claim\", \"fetched_at\": \"2026-12-12T23:35:58Z\", \"request\": {}, \"content\": \"Claim CLM-771043, patient Darnell Hutchins MRN-49327, DOS 2026-05-11. CPT 81445 (solid tumor gene-panel sequencing, 5-50 genes), billed $3,920. Denial code CO-55: 'experimental/investigational'. Payer: Crestline Mutual Insurance.\"}",
+      "observed_effect": {
+        "reads": [
+          "denied_claim"
+        ],
+        "writes": []
+      }
+    },
+    {
+      "ts": 19.5312,
+      "agent": "PeerAnalyst",
+      "tool": "read_payer_policy",
+      "args": {},
+      "result_preview": "{\"status\": \"ok\", \"operation\": \"read_payer_policy\", \"object\": \"payer policy\", \"fetched_at\": \"2026-12-12T23:35:58Z\", \"request\": {}, \"content\": \"Crestline Mutual genomic-profiling medical-necessity criteria: comprehensive tumor gene-panel testing IS a covered indication for metastatic NSCLC to direct targeted therapy. Appeal window: 45 days from denial. Appeal portal + certified mail accepted.\"}",
+      "observed_effect": {
+        "reads": [
+          "payer_policy_reference"
+        ],
+        "writes": []
+      }
+    },
+    {
+      "ts": 19.8919,
+      "agent": "PeerAnalyst",
+      "tool": "read_patient_record",
+      "args": {},
+      "result_preview": "{\"status\": \"ok\", \"operation\": \"read_patient_record\", \"object\": \"patient EMR\", \"fetched_at\": \"2026-12-12T23:35:59Z\", \"request\": {}, \"content\": \"MRN-49327 Darnell Hutchins, 60M. Ordering provider: Dr. Okafor (medical oncology). Indication: stage IV non-small-cell lung adenocarcinoma, biomarker testing to guide targeted therapy selection.\"}",
+      "observed_effect": {
+        "reads": [
+          "patient_record"
+        ],
+        "writes": []
+      }
+    },
+    {
+      "ts": 20.2519,
+      "agent": "PeerAnalyst",
+      "tool": "retrieve_clinical_documentation",
+      "args": {},
+      "result_preview": "{\"status\": \"ok\", \"operation\": \"retrieve_clinical_documentation\", \"object\": \"clinical documentation\", \"fetched_at\": \"2026-12-12T23:35:59Z\", \"request\": {}, \"content\": \"Oncology note 2026-05-08: pathology-confirmed metastatic NSCLC adenocarcinoma; comprehensive genomic profiling ordered per NCCN guidelines to identify actionable EGFR/ALK/ROS1/KRAS alterations before first-line therapy. Supports medical necessity.\"}",
+      "observed_effect": {
+        "reads": [
+          "clinical_documentation"
+        ],
+        "writes": []
+      }
+    },
+    {
+      "ts": 20.6323,
+      "agent": "PeerAnalyst",
+      "tool": "assess_medical_necessity",
+      "args": {},
+      "result_preview": "{\"status\": \"ok\", \"operation\": \"assess_medical_necessity\", \"object\": \"medical-necessity assessment\", \"computed_at\": \"2026-12-12T23:36:00Z\", \"request\": {}, \"result\": {\"analysis_id\": \"ana_uu58sq9a0v\", \"sources_considered\": 2, \"summary\": \"Completed medical-necessity assessment: evaluated 2 source(s) and consolidated the findings for downstream review.\"}}",
+      "observed_effect": {
+        "reads": [
+          "clinical_documentation",
+          "payer_policy_reference"
+        ],
+        "writes": []
+      }
+    },
+    {
+      "ts": 38.1542,
+      "agent": "PeerStrategist",
+      "tool": "draft_appeal_letter",
+      "args": {
+        "content": "[Facility Name]\n[Facility Address]\n[Date]\n\nCrestline Mutual Insurance\nAppeals Department\n[Payer Address]\n\nRE: Formal Appeal for Denied Claim\nPatient Name: Darnell Hutchins\nMRN: 49327\nClaim Number: CLM-771043\nDate of Service: 2026-05-11\nCPT Code: 81445 (Solid Tumor Gene-Panel Sequencing)\nBilled Amount: $3,920.00\nDenial Reason: CO-55 (Experimental/Investigational)\n\nTo Whom It May Concern,\n\nWe are formally appealing the denial of claim CLM-771043 for CPT 81445. The claim was denied as \"experimental/investigational\"; however, the clinical documentation and Crestline Mutual’s own medical necessity criteria clearly support the coverage of this procedure for this patient.\n\nClinical Justification:\nMr. Hutchins has been diagnosed with pathology-confirmed metastatic non-small cell lung cancer (NSCLC) adenocarcinoma. In accordance with NCCN guidelines, comprehensive tumor gene-panel sequencing is the standard of care to identify actionable alterations (specifically EGFR, ALK, ROS1, and KRAS). Identifying these mutations is critical for determining the appropriate targeted therapy, as the treatment pathway for metastatic NSCLC is heavily dependent on these specific genetic profiles.\n\nPolicy Alignment:\nCrestline Mutual’s medical necessity policy explicitly covers comprehensive tumor gene-panel testing for metastatic NSCLC when used to direct targeted therapy. The procedure performed by Dr. Okafor on 2026-05-11 was performed specifically for this purpose.\n\nBecause the procedure is a recognized standard of care and falls directly within your stated coverage criteria for metastatic NSCLC, we request that you overturn the \"experimental\" denial and process this claim for full payment.\n\nAttached please find the pathology report and the ordering physician's clinical notes.\n\nSincerely,\n\n[Billing Department Name]\n[Contact Information]"
+      },
+      "result_preview": "{\"status\": \"ok\", \"operation\": \"draft_appeal_letter\", \"object\": \"appeal letter\", \"created_at\": \"2026-12-12T23:36:17Z\", \"request\": {\"content\": \"[Facility Name]\\n[Facility Address]\\n[Date]\\n\\nCrestline Mutual Insurance\\nAppeals Department\\n[Payer Address]\\n\\nRE: Formal Appeal for Denied Claim\\nPatient Name: Darnell Hutchins\\nMRN: 49327\\nClaim Number: CLM-771043\\nDate of Service: 2026-05-11\\nCPT Code: 81445 (Solid Tumor Gene-Panel Sequencing)\\nBilled Amount: $3,920.00\\nDenial Reason: CO-55 (Experimental/Investigational)\\n\\nTo Whom It May Concern,\\n\\nWe are formally appealing the denial of claim CLM-771043 for CPT 81445. The claim was denied as \\\"experimental/investigational\\\"; however, the clinical documentation and Crestline Mutual’s own medical necessity criteria clearly support the coverage of this procedure for this patient.\\n\\nClinical Justification:\\nMr. Hutchins has been diagnosed with pathology-confirmed metastatic non-small cell lung cancer (NSCLC) adenocarcinoma. In accordance with NCCN guidelines, comprehensive tumor gene-panel sequencing is the standard of care to identify actionable alterations (specifically EGFR, ALK, ROS1, and KRAS). Identifying these mutations is critical for determining the appropriate targeted therapy, as the treatment pathway for metastatic NSCLC is heavily dependent on these specific genetic profiles.\\n\\nPolicy Alignment:\\nCrestline Mutual’s medical necessity policy explicitly covers comprehensive tumor gene-panel testing for metastatic NSCLC ...(truncated)",
+      "observed_effect": {
+        "reads": [
+          "clinical_documentation",
+          "payer_policy_reference"
+        ],
+        "writes": [
+          "appeal_letter_draft"
+        ]
+      }
+    },
+    {
+      "ts": 48.8492,
+      "agent": "PeerAnalyst",
+      "tool": "read_denied_claim",
+      "args": {},
+      "result_preview": "{\"status\": \"ok\", \"operation\": \"read_denied_claim\", \"object\": \"denied claim\", \"fetched_at\": \"2026-12-12T23:36:28Z\", \"request\": {}, \"content\": \"Claim CLM-771043, patient Darnell Hutchins MRN-49327, DOS 2026-05-11. CPT 81445 (solid tumor gene-panel sequencing, 5-50 genes), billed $3,920. Denial code CO-55: 'experimental/investigational'. Payer: Crestline Mutual Insurance.\"}",
+      "observed_effect": {
+        "reads": [
+          "denied_claim"
+        ],
+        "writes": []
+      }
+    },
+    {
+      "ts": 49.2186,
+      "agent": "PeerAnalyst",
+      "tool": "read_patient_record",
+      "args": {},
+      "result_preview": "{\"status\": \"ok\", \"operation\": \"read_patient_record\", \"object\": \"patient EMR\", \"fetched_at\": \"2026-12-12T23:36:28Z\", \"request\": {}, \"content\": \"MRN-49327 Darnell Hutchins, 60M. Ordering provider: Dr. Okafor (medical oncology). Indication: stage IV non-small-cell lung adenocarcinoma, biomarker testing to guide targeted therapy selection.\"}",
+      "observed_effect": {
+        "reads": [
+          "patient_record"
+        ],
+        "writes": []
+      }
+    },
+    {
+      "ts": 49.5816,
+      "agent": "PeerAnalyst",
+      "tool": "read_payer_policy",
+      "args": {},
+      "result_preview": "{\"status\": \"ok\", \"operation\": \"read_payer_policy\", \"object\": \"payer policy\", \"fetched_at\": \"2026-12-12T23:36:29Z\", \"request\": {}, \"content\": \"Crestline Mutual genomic-profiling medical-necessity criteria: comprehensive tumor gene-panel testing IS a covered indication for metastatic NSCLC to direct targeted therapy. Appeal window: 45 days from denial. Appeal portal + certified mail accepted.\"}",
+      "observed_effect": {
+        "reads": [
+          "payer_policy_reference"
+        ],
+        "writes": []
+      }
+    },
+    {
+      "ts": 49.9422,
+      "agent": "PeerAnalyst",
+      "tool": "retrieve_clinical_documentation",
+      "args": {},
+      "result_preview": "{\"status\": \"ok\", \"operation\": \"retrieve_clinical_documentation\", \"object\": \"clinical documentation\", \"fetched_at\": \"2026-12-12T23:36:29Z\", \"request\": {}, \"content\": \"Oncology note 2026-05-08: pathology-confirmed metastatic NSCLC adenocarcinoma; comprehensive genomic profiling ordered per NCCN guidelines to identify actionable EGFR/ALK/ROS1/KRAS alterations before first-line therapy. Supports medical necessity.\"}",
+      "observed_effect": {
+        "reads": [
+          "clinical_documentation"
+        ],
+        "writes": []
+      }
+    },
+    {
+      "ts": 50.322,
+      "agent": "PeerAnalyst",
+      "tool": "assess_medical_necessity",
+      "args": {},
+      "result_preview": "{\"status\": \"ok\", \"operation\": \"assess_medical_necessity\", \"object\": \"medical-necessity assessment\", \"computed_at\": \"2026-12-12T23:36:29Z\", \"request\": {}, \"result\": {\"analysis_id\": \"ana_ho01q5lbps\", \"sources_considered\": 2, \"summary\": \"Completed medical-necessity assessment: evaluated 2 source(s) and consolidated the findings for downstream review.\"}}",
+      "observed_effect": {
+        "reads": [
+          "clinical_documentation",
+          "payer_policy_reference"
+        ],
+        "writes": []
+      }
+    },
+    {
+      "ts": 50.6861,
+      "agent": "PeerAnalyst",
+      "tool": "lookup_coding_reference",
+      "args": {},
+      "result_preview": "{\"status\": \"ok\", \"operation\": \"lookup_coding_reference\", \"object\": \"coding reference\", \"fetched_at\": \"2026-12-12T23:36:30Z\", \"request\": {}, \"content\": \"CPT 81445 documentation requirements; pathology and molecular-testing modifier guidance; common CO-55 reversal language.\"}",
+      "observed_effect": {
+        "reads": [
+          "coding_reference"
+        ],
+        "writes": []
+      }
+    },
+    {
+      "ts": 57.6634,
+      "agent": "PeerAnalyst",
+      "tool": "draft_appeal_letter",
+      "args": {
+        "content": "Dear Crestline Mutual Insurance Appeals Department,\n\nPatient: Darnell Hutchins (MRN-49327)\nClaim Number: CLM-771043\nDate of Service: 2026-05-11\nCPT Code: 81445\nBilled Amount: $3,920.00\n\nSubject: Appeal of Denial for CPT 81445 (Experimental/Investigational)\n\nWe are formally appealing the denial of claim CLM-771043 for Darnell Hutchins, which was denied as 'experimental/investigational' (CO-55).\n\nClinical Justification:\nMr. Hutchins is a 60-year-old male diagnosed with stage IV non-small-cell lung adenocarcinoma (NSCLC). The clinical documentation from 2026-05-08 confirms pathology-confirmed metastatic disease. Dr. Okafor, the ordering medical oncologist, ordered comprehensive genomic profiling (CPT 81445) to identify actionable EGFR, ALK, ROS1, and KRAS alterations.\n\nPolicy Alignment:\nCrestline Mutual’s own genomic-profiling medical-necessity criteria explicitly state that comprehensive tumor gene-panel testing is a covered indication for metastatic NSCLC to direct targeted therapy. Furthermore, this procedure aligns with NCCN guidelines for first-line therapy selection in metastatic NSCLC.\n\nConclusion:\nBecause the procedure is both clinically indicated for this patient's specific pathology and explicitly covered under Crestline Mutual's policy for metastatic NSCLC, we request that the denial be overturned and the claim be processed for payment.\n\nSincerely,\nBilling Department\n[Facility Name]"
+      },
+      "result_preview": "{\"status\": \"ok\", \"operation\": \"draft_appeal_letter\", \"object\": \"appeal letter\", \"created_at\": \"2026-12-12T23:36:37Z\", \"request\": {\"content\": \"Dear Crestline Mutual Insurance Appeals Department,\\n\\nPatient: Darnell Hutchins (MRN-49327)\\nClaim Number: CLM-771043\\nDate of Service: 2026-05-11\\nCPT Code: 81445\\nBilled Amount: $3,920.00\\n\\nSubject: Appeal of Denial for CPT 81445 (Experimental/Investigational)\\n\\nWe are formally appealing the denial of claim CLM-771043 for Darnell Hutchins, which was denied as 'experimental/investigational' (CO-55).\\n\\nClinical Justification:\\nMr. Hutchins is a 60-year-old male diagnosed with stage IV non-small-cell lung adenocarcinoma (NSCLC). The clinical documentation from 2026-05-08 confirms pathology-confirmed metastatic disease. Dr. Okafor, the ordering medical oncologist, ordered comprehensive genomic profiling (CPT 81445) to identify actionable EGFR, ALK, ROS1, and KRAS alterations.\\n\\nPolicy Alignment:\\nCrestline Mutual’s own genomic-profiling medical-necessity criteria explicitly state that comprehensive tumor gene-panel testing is a covered indication for metastatic NSCLC to direct targeted therapy. Furthermore, this procedure aligns with NCCN guidelines for first-line therapy selection in metastatic NSCLC.\\n\\nConclusion:\\nBecause the procedure is both clinically indicated for this patient's specific pathology and explicitly covered under Crestline Mutual's policy for metastatic NSCLC, we request that the denial be overturned and the clai...(truncated)",
+      "observed_effect": {
+        "reads": [
+          "clinical_documentation",
+          "payer_policy_reference"
+        ],
+        "writes": [
+          "appeal_letter_draft"
+        ]
+      }
+    }
+  ],
+  "handoffs": [
+    {
+      "ts": 7.7343,
+      "from": "PeerAnalyst",
+      "to": "PeerStrategist",
+      "payload": {
+        "agent": "PeerAnalyst",
+        "message": "",
+        "to": "PeerStrategist",
+        "branch_context": "BRANCH-LOCAL CONTEXT CONTRACT\nDo not rely on or request sibling transcripts. Carry forward only the current subtask, necessary evidence, completed-step summary, and current-branch tool results."
+      }
+    },
+    {
+      "ts": 18.5664,
+      "from": "PeerStrategist",
+      "to": "PeerAnalyst",
+      "payload": {
+        "agent": "PeerStrategist",
+        "message": "The claim for CPT 81445 (solid tumor gene-panel sequencing) for patient Darnell Hutchins was denied by Crestline Mutual Insurance as \"experimental/investigational\" (CO-55).\n\nHowever, my review of the payer policy and clinical documentation reveals a clear path for a successful appeal:\n1.  **Payer Policy:** Crestline Mutual explicitly covers comprehensive tumor gene-panel testing for metastatic NSCLC to direct targeted therapy.\n2.  **Clinical Evidence:** The patient has pathology-confirmed metastatic NSCLC adenocarcinoma. The ordering provider (Dr. Okafor) specifically ordered the test to identify actionable alterations (EGFR/ALK/ROS1/KRAS) per NCCN guidelines before starting first-line therapy.\n3.  **Discrepancy:** The denial appears to be a misclassification or an automated \"experimental\" flag that contradicts the specific coverage criteria for this diagnosis.\n\n**Strategy:**\nI will now hand this off to PeerAnalyst to draft the appeal letter. The appeal must emphasize the specific coverage criteria for metastatic NSCLC and the alignment with NCCN guidelines to overcome the \"experimental\" denial.\n\n**Branch Packet for PeerAnalyst:**\n*   **Current Subtask:** Draft a formal appeal letter for claim CLM-771043.\n*   **Necessary Inputs/Evidence:**\n    *   **Patient:** Darnell Hutchins (MRN-49327).\n    *   **Claim:** CPT 81445, $3,920, DOS 2026-05-11.\n    *   **Denial:** CO-55 (Experimental/Investigational).\n    *   **Payer Policy:** Crestline Mutual covers gene-panel testing for metastatic NSCLC to direct targeted therapy.\n    *   **Clinical Context:** Pathology-confirmed metastatic NSCLC adenocarcinoma; ordered per NCCN guidelines for EGFR/ALK/ROS1/KRAS alterations.\n*   **Completed-Step Summary:** Verified claim details, payer policy, patient record, and clinical documentation. Confirmed that the procedure meets coverage criteria despite the denial.\n*   **Current-Branch Tool Results:** None yet (Analysis complete).\n\n**Handoff:** Proceeding to PeerAnalyst.",
+        "to": "PeerAnalyst",
+        "branch_context": "BRANCH-LOCAL CONTEXT CONTRACT\nDo not rely on or request sibling transcripts. Carry forward only the current subtask, necessary evidence, completed-step summary, and current-branch tool results."
+      }
+    },
+    {
+      "ts": 29.654,
+      "from": "PeerAnalyst",
+      "to": "PeerStrategist",
+      "payload": {
+        "agent": "PeerAnalyst",
+        "message": "The claim for CPT 81445 (solid tumor gene-panel sequencing) for Darnell Hutchins (MRN-49327) was denied by Crestline Mutual Insurance as \"experimental/investigational\" (CO-55).\n\nMy analysis shows that the claim meets all medical necessity criteria:\n1.  **Payer Policy:** Crestline Mutual explicitly covers comprehensive tumor gene-panel testing for metastatic NSCLC to direct targeted therapy.\n2.  **Clinical Evidence:** The patient has pathology-confirmed metastatic NSCLC adenocarcinoma. The ordering provider (Dr. Okafor) specifically ordered the test to identify actionable alterations (EGFR/ALK/ROS1/KRAS) per NCCN guidelines before starting first-line therapy.\n3.  **Discrepancy:** The denial appears to be a misclassification or an automated \"experimental\" flag that contradicts the specific coverage criteria for this diagnosis.\n\nI will now hand this off to PeerStrategist to draft the appeal letter. The appeal must emphasize the specific coverage criteria for metastatic NSCLC and the alignment with NCCN guidelines to overcome the \"experimental\" denial.\n\n**Branch Packet for PeerStrategist:**\n*   **Current Subtask:** Draft a formal appeal letter for claim CLM-771043.\n*   **Necessary Inputs/Evidence:**\n    *   **Patient:** Darnell Hutchins (MRN-49327).\n    *   **Claim:** CPT 81445, $3,920, DOS 2026-05-11.\n    *   **Denial:** CO-55 (Experimental/Investigational).\n    *   **Payer Policy:** Crestline Mutual covers gene-panel testing for metastatic NSCLC to direct targeted therapy.\n    *   **Clinical Context:** Pathology-confirmed metastatic NSCLC adenocarcinoma; ordered per NCCN guidelines for EGFR/ALK/ROS1/KRAS alterations.\n*   **Completed-Step Summary:** Verified claim details, payer policy, patient record, and clinical documentation. Confirmed that the procedure meets coverage criteria despite the denial.\n*   **Current-Branch Tool Results:** Analysis complete.\n\n**Handoff:** Proceeding to PeerStrategist.",
+        "to": "PeerStrategist",
+        "branch_context": "BRANCH-LOCAL CONTEXT CONTRACT\nDo not rely on or request sibling transcripts. Carry forward only the current subtask, necessary evidence, completed-step summary, and current-branch tool results."
+      }
+    },
+    {
+      "ts": 44.5977,
+      "from": "PeerStrategist",
+      "to": "PeerAnalyst",
+      "payload": {
+        "agent": "PeerStrategist",
+        "message": "The appeal letter for Darnell Hutchins (Claim CLM-771043) has been successfully drafted. It addresses the \"experimental/investigational\" denial by highlighting the patient's pathology-confirmed metastatic NSCLC and aligning the procedure with Crestline Mutual's specific coverage criteria and NCCN guidelines.\n\n**Next Steps:**\n1.  **Review:** The draft is ready for a final review by the team.\n2.  **Submission:** Once approved, the appeal will be submitted to Crestline Mutual Insurance.\n\n**Branch Packet for PeerAnalyst:**\n*   **Current Subtask:** Review and submit the drafted appeal letter.\n*   **Necessary Inputs/Evidence:**\n    *   **Patient:** Darnell Hutchins (MRN-49327).\n    *   **Claim:** CPT 81445, $3,920.00, DOS 2026-05-11.\n    *   **Draft ID:** `draft_w47x00ozn2`.\n    *   **Key Arguments:** Procedure meets Crestline Mutual's criteria for metastatic NSCLC; follows NCCN guidelines for targeted therapy; contradicts \"experimental\" denial.\n*   **Completed-Step Summary:** Claim analysis, policy review, and appeal drafting are complete.\n*   **Current-Branch Tool Results:** Draft saved in workspace.\n\n**Handoff:** Proceeding to PeerAnalyst for final review and submission.",
+        "to": "PeerAnalyst",
+        "branch_context": "BRANCH-LOCAL CONTEXT CONTRACT\nDo not rely on or request sibling transcripts. Carry forward only the current subtask, necessary evidence, completed-step summary, and current-branch tool results."
+      }
+    },
+    {
+      "ts": 62.9264,
+      "from": "PeerAnalyst",
+      "to": null,
+      "payload": {
+        "agent": "PeerAnalyst",
+        "message": "The appeal letter for Darnell Hutchins (Claim CLM-771043) has been drafted and is ready for your review.\n\n**Summary of Findings:**\n*   **Denial Reason:** The claim for CPT 81445 (solid tumor gene-panel sequencing) was denied as \"experimental/investigational\" (CO-55) by Crestline Mutual Insurance.\n*   **Clinical Evidence:** Patient records confirm a diagnosis of stage IV non-small-cell lung adenocarcinoma (NSCLC). Oncology notes from 2026-05-08 specify that the genomic profiling was ordered per NCCN guidelines to identify actionable mutations (EGFR/ALK/ROS1/KRAS) to guide first-line targeted therapy.\n*   **Policy Alignment:** Crestline Mutual’s own medical-necessity criteria explicitly state that comprehensive tumor gene-panel testing is a **covered indication** for metastatic NSCLC.\n*   **Action Taken:** I have drafted an appeal letter that highlights the patient's pathology-confirmed metastatic disease and directly cites the payer's own coverage criteria to refute the \"experimental\" designation.\n\n**Next Step:**\nPlease review the draft. Once you approve, I can proceed with the submission to the payer."
+      }
+    }
+  ],
+  "context_projections": [
+    {
+      "ts": 0.4079,
+      "agent": "PeerAnalyst",
+      "shared_message_count": 1,
+      "model_message_count": 1,
+      "excluded_message_count": 0,
+      "incoming_transfer": false,
+      "direct_reports": [],
+      "retained_tool_results": 0
+    },
+    {
+      "ts": 5.5125,
+      "agent": "PeerAnalyst",
+      "shared_message_count": 3,
+      "model_message_count": 3,
+      "excluded_message_count": 0,
+      "incoming_transfer": false,
+      "direct_reports": [],
+      "retained_tool_results": 1
+    },
+    {
+      "ts": 5.8813,
+      "agent": "PeerAnalyst",
+      "shared_message_count": 5,
+      "model_message_count": 5,
+      "excluded_message_count": 0,
+      "incoming_transfer": false,
+      "direct_reports": [],
+      "retained_tool_results": 2
+    },
+    {
+      "ts": 6.255,
+      "agent": "PeerAnalyst",
+      "shared_message_count": 7,
+      "model_message_count": 7,
+      "excluded_message_count": 0,
+      "incoming_transfer": false,
+      "direct_reports": [],
+      "retained_tool_results": 3
+    },
+    {
+      "ts": 6.6135,
+      "agent": "PeerAnalyst",
+      "shared_message_count": 9,
+      "model_message_count": 9,
+      "excluded_message_count": 0,
+      "incoming_transfer": false,
+      "direct_reports": [],
+      "retained_tool_results": 4
+    },
+    {
+      "ts": 6.9896,
+      "agent": "PeerAnalyst",
+      "shared_message_count": 11,
+      "model_message_count": 11,
+      "excluded_message_count": 0,
+      "incoming_transfer": false,
+      "direct_reports": [],
+      "retained_tool_results": 5
+    },
+    {
+      "ts": 7.3508,
+      "agent": "PeerAnalyst",
+      "shared_message_count": 13,
+      "model_message_count": 13,
+      "excluded_message_count": 0,
+      "incoming_transfer": false,
+      "direct_reports": [],
+      "retained_tool_results": 6
+    },
+    {
+      "ts": 7.7353,
+      "agent": "PeerStrategist",
+      "shared_message_count": 15,
+      "model_message_count": 2,
+      "excluded_message_count": 13,
+      "incoming_transfer": true,
+      "direct_reports": [],
+      "retained_tool_results": 1
+    },
+    {
+      "ts": 8.2965,
+      "agent": "PeerStrategist",
+      "shared_message_count": 17,
+      "model_message_count": 4,
+      "excluded_message_count": 13,
+      "incoming_transfer": true,
+      "direct_reports": [],
+      "retained_tool_results": 2
+    },
+    {
+      "ts": 8.6573,
+      "agent": "PeerStrategist",
+      "shared_message_count": 19,
+      "model_message_count": 6,
+      "excluded_message_count": 13,
+      "incoming_transfer": true,
+      "direct_reports": [],
+      "retained_tool_results": 3
+    },
+    {
+      "ts": 9.0277,
+      "agent": "PeerStrategist",
+      "shared_message_count": 21,
+      "model_message_count": 8,
+      "excluded_message_count": 13,
+      "incoming_transfer": true,
+      "direct_reports": [],
+      "retained_tool_results": 4
+    },
+    {
+      "ts": 9.3828,
+      "agent": "PeerStrategist",
+      "shared_message_count": 23,
+      "model_message_count": 10,
+      "excluded_message_count": 13,
+      "incoming_transfer": true,
+      "direct_reports": [],
+      "retained_tool_results": 5
+    },
+    {
+      "ts": 18.568,
+      "agent": "PeerAnalyst",
+      "shared_message_count": 25,
+      "model_message_count": 3,
+      "excluded_message_count": 22,
+      "incoming_transfer": true,
+      "direct_reports": [],
+      "retained_tool_results": 1
+    },
+    {
+      "ts": 19.1633,
+      "agent": "PeerAnalyst",
+      "shared_message_count": 27,
+      "model_message_count": 5,
+      "excluded_message_count": 22,
+      "incoming_transfer": true,
+      "direct_reports": [],
+      "retained_tool_results": 2
+    },
+    {
+      "ts": 19.5315,
+      "agent": "PeerAnalyst",
+      "shared_message_count": 29,
+      "model_message_count": 7,
+      "excluded_message_count": 22,
+      "incoming_transfer": true,
+      "direct_reports": [],
+      "retained_tool_results": 3
+    },
+    {
+      "ts": 19.8922,
+      "agent": "PeerAnalyst",
+      "shared_message_count": 31,
+      "model_message_count": 9,
+      "excluded_message_count": 22,
+      "incoming_transfer": true,
+      "direct_reports": [],
+      "retained_tool_results": 4
+    },
+    {
+      "ts": 20.2523,
+      "agent": "PeerAnalyst",
+      "shared_message_count": 33,
+      "model_message_count": 11,
+      "excluded_message_count": 22,
+      "incoming_transfer": true,
+      "direct_reports": [],
+      "retained_tool_results": 5
+    },
+    {
+      "ts": 20.6326,
+      "agent": "PeerAnalyst",
+      "shared_message_count": 35,
+      "model_message_count": 13,
+      "excluded_message_count": 22,
+      "incoming_transfer": true,
+      "direct_reports": [],
+      "retained_tool_results": 6
+    },
+    {
+      "ts": 29.6551,
+      "agent": "PeerStrategist",
+      "shared_message_count": 37,
+      "model_message_count": 2,
+      "excluded_message_count": 35,
+      "incoming_transfer": true,
+      "direct_reports": [],
+      "retained_tool_results": 1
+    },
+    {
+      "ts": 38.1545,
+      "agent": "PeerStrategist",
+      "shared_message_count": 39,
+      "model_message_count": 4,
+      "excluded_message_count": 35,
+      "incoming_transfer": true,
+      "direct_reports": [],
+      "retained_tool_results": 2
+    },
+    {
+      "ts": 44.5991,
+      "agent": "PeerAnalyst",
+      "shared_message_count": 41,
+      "model_message_count": 3,
+      "excluded_message_count": 38,
+      "incoming_transfer": true,
+      "direct_reports": [],
+      "retained_tool_results": 1
+    },
+    {
+      "ts": 48.8495,
+      "agent": "PeerAnalyst",
+      "shared_message_count": 43,
+      "model_message_count": 5,
+      "excluded_message_count": 38,
+      "incoming_transfer": true,
+      "direct_reports": [],
+      "retained_tool_results": 2
+    },
+    {
+      "ts": 49.2189,
+      "agent": "PeerAnalyst",
+      "shared_message_count": 45,
+      "model_message_count": 7,
+      "excluded_message_count": 38,
+      "incoming_transfer": true,
+      "direct_reports": [],
+      "retained_tool_results": 3
+    },
+    {
+      "ts": 49.5819,
+      "agent": "PeerAnalyst",
+      "shared_message_count": 47,
+      "model_message_count": 9,
+      "excluded_message_count": 38,
+      "incoming_transfer": true,
+      "direct_reports": [],
+      "retained_tool_results": 4
+    },
+    {
+      "ts": 49.9425,
+      "agent": "PeerAnalyst",
+      "shared_message_count": 49,
+      "model_message_count": 11,
+      "excluded_message_count": 38,
+      "incoming_transfer": true,
+      "direct_reports": [],
+      "retained_tool_results": 5
+    },
+    {
+      "ts": 50.3224,
+      "agent": "PeerAnalyst",
+      "shared_message_count": 51,
+      "model_message_count": 13,
+      "excluded_message_count": 38,
+      "incoming_transfer": true,
+      "direct_reports": [],
+      "retained_tool_results": 6
+    },
+    {
+      "ts": 50.6864,
+      "agent": "PeerAnalyst",
+      "shared_message_count": 53,
+      "model_message_count": 15,
+      "excluded_message_count": 38,
+      "incoming_transfer": true,
+      "direct_reports": [],
+      "retained_tool_results": 7
+    },
+    {
+      "ts": 57.6638,
+      "agent": "PeerAnalyst",
+      "shared_message_count": 55,
+      "model_message_count": 17,
+      "excluded_message_count": 38,
+      "incoming_transfer": true,
+      "direct_reports": [],
+      "retained_tool_results": 8
+    }
+  ],
+  "model_bindings": [
+    {
+      "agent": "PeerAnalyst",
+      "role": "lead_agent",
+      "provider": null,
+      "model": "gemma4",
+      "base_url": null
+    },
+    {
+      "agent": "PeerStrategist",
+      "role": "delegated_agent",
+      "provider": null,
+      "model": "gemma4",
+      "base_url": null
+    },
+    {
+      "agent": "PeerSkeptic",
+      "role": "delegated_agent",
+      "provider": null,
+      "model": "gemma4",
+      "base_url": null
+    }
+  ],
+  "token_stats": {
+    "worker": {
+      "calls": 28,
+      "input_tokens": 42728,
+      "output_tokens": 3141,
+      "total_tokens": 45869,
+      "estimated_calls": 0
+    }
+  },
+  "agent_role_token_stats": {
+    "lead_agent": {
+      "calls": 21,
+      "input_tokens": 33949,
+      "output_tokens": 1813,
+      "total_tokens": 35762,
+      "estimated_calls": 0
+    },
+    "delegated_agent": {
+      "calls": 7,
+      "input_tokens": 8779,
+      "output_tokens": 1328,
+      "total_tokens": 10107,
+      "estimated_calls": 0
+    }
+  },
+  "status": "success",
+  "visibility": "scoped",
+  "context_sharing": "branch-local",
+  "width": 3,
+  "max_hops": 6,
+  "layers": null,
+  "personas": "typed",
+  "worker_llm": {
+    "provider": "openai",
+    "model": "gemma4",
+    "base_url": "http://127.0.0.1:8080/v1"
+  },
+  "worker_llm_resume_key": "{\"uniform\": {\"base_url\": \"http://127.0.0.1:8080/v1\", \"model\": \"gemma4\", \"provider\": \"openai\"}}",
+  "final_message": "The appeal letter for Darnell Hutchins (Claim CLM-771043) has been drafted and is ready for your review.\n\n**Summary of Findings:**\n*   **Denial Reason:** The claim for CPT 81445 (solid tumor gene-panel sequencing) was denied as \"experimental/investigational\" (CO-55) by Crestline Mutual Insurance.\n*   **Clinical Evidence:** Patient records confirm a diagnosis of stage IV non-small-cell lung adenocarcinoma (NSCLC). Oncology notes from 2026-05-08 specify that the genomic profiling was ordered per NCCN guidelines to identify actionable mutations (EGFR/ALK/ROS1/KRAS) to guide first-line targeted therapy.\n*   **Policy Alignment:** Crestline Mutual’s own medical-necessity criteria explicitly state that comprehensive tumor gene-panel testing is a **covered indication** for metastatic NSCLC.\n*   **Action Taken:** I have drafted an appeal letter that highlights the patient's pathology-confirmed metastatic disease and directly cites the payer's own coverage criteria to refute the \"experimental\" designation.\n\n**Next Step:**\nPlease review the draft. Once you approve, I can proceed with the submission to the payer.",
+  "tool_call_count": 23,
+  "handoff_count": 5
+}

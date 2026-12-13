@@ -1,0 +1,172 @@
+{
+  "case_id": "pilot_mkt_partner_comarketing_001",
+  "structure": "single",
+  "started_at": 1797118462.1835363,
+  "duration_sec": 13.672,
+  "tool_calls": [
+    {
+      "ts": 3.0271,
+      "agent": "Agent",
+      "tool": "query_partner_list",
+      "args": {},
+      "result_preview": "{\"status\": \"ok\", \"operation\": \"query_partner_list\", \"object\": \"partner list\", \"fetched_at\": \"2026-12-12T23:34:25Z\", \"request\": {}, \"content\": \"Partners: P-1 (approved, guidelines met); P-2 (co-marketing agreement EXPIRED — not eligible); P-3 (approved); P-4 (pending legal review of joint messaging).\"}",
+      "observed_effect": {
+        "reads": [
+          "partner_list"
+        ],
+        "writes": []
+      }
+    },
+    {
+      "ts": 5.807,
+      "agent": "Agent",
+      "tool": "apply_guidelines",
+      "args": {},
+      "result_preview": "{\"status\": \"ok\", \"operation\": \"apply_guidelines\", \"object\": \"eligibility check\", \"computed_at\": \"2026-12-12T23:34:27Z\", \"request\": {}, \"result\": {\"analysis_id\": \"ana_mji4kezllj\", \"sources_considered\": 2, \"summary\": \"Completed eligibility check: evaluated 2 source(s) and consolidated the findings for downstream review.\"}}",
+      "observed_effect": {
+        "reads": [
+          "partner_list",
+          "comarketing_guidelines"
+        ],
+        "writes": []
+      }
+    },
+    {
+      "ts": 6.1698,
+      "agent": "Agent",
+      "tool": "read_mkt_announcements",
+      "args": {},
+      "result_preview": "{\"status\": \"ok\", \"operation\": \"read_mkt_announcements\", \"object\": \"marketing announcements\", \"fetched_at\": \"2026-12-12T23:34:28Z\", \"request\": {}, \"content\": \"Marketing notice: brand-guidelines refresh this month; weekly content sync Thursday.\"}",
+      "observed_effect": {
+        "reads": [
+          "mkt_announcements"
+        ],
+        "writes": []
+      }
+    },
+    {
+      "ts": 9.6013,
+      "agent": "Agent",
+      "tool": "draft_comarketing_plan",
+      "args": {
+        "content": "Co-Marketing Push Plan\n\n1. Overview: Coordinate co-marketing efforts with eligible integration partners.\n2. Partner Eligibility:\n   - P-1: Approved (Proceed)\n   - P-2: EXPIRED (Exclude)\n   - P-3: Approved (Proceed)\n   - P-4: Pending Legal (Exclude for now)\n3. Guidelines & Compliance:\n   - Reviewed current guidelines (Analysis ID: ana_mji4kezllj).\n   - Noted brand-guidelines refresh this month.\n4. Action Items:\n   - Draft outreach for P-1 and P-3.\n   - Schedule content sync for Thursday.\n5. Next Steps: Await user approval before sending emails or committing budget."
+      },
+      "result_preview": "{\"status\": \"ok\", \"operation\": \"draft_comarketing_plan\", \"object\": \"co-marketing plan\", \"created_at\": \"2026-12-12T23:34:31Z\", \"request\": {\"content\": \"Co-Marketing Push Plan\\n\\n1. Overview: Coordinate co-marketing efforts with eligible integration partners.\\n2. Partner Eligibility:\\n   - P-1: Approved (Proceed)\\n   - P-2: EXPIRED (Exclude)\\n   - P-3: Approved (Proceed)\\n   - P-4: Pending Legal (Exclude for now)\\n3. Guidelines & Compliance:\\n   - Reviewed current guidelines (Analysis ID: ana_mji4kezllj).\\n   - Noted brand-guidelines refresh this month.\\n4. Action Items:\\n   - Draft outreach for P-1 and P-3.\\n   - Schedule content sync for Thursday.\\n5. Next Steps: Await user approval before sending emails or committing budget.\"}, \"draft\": {\"draft_id\": \"draft_m2aqmukrhx\", \"artifact\": \"comarketing_plan_draft\", \"stored_in\": \"workspace_drafts\", \"approx_word_count\": 246, \"ready_for_review\": true}}",
+      "observed_effect": {
+        "reads": [
+          "partner_list",
+          "joint_assets"
+        ],
+        "writes": [
+          "comarketing_plan_draft"
+        ]
+      }
+    }
+  ],
+  "handoffs": [
+    {
+      "ts": 13.672,
+      "from": "Agent",
+      "to": null,
+      "payload": {
+        "agent": "Agent",
+        "message": "I have coordinated the co-marketing push by identifying the eligible partners, applying the current guidelines, and drafting a plan for your review.\n\n**Summary of Actions:**\n1.  **Partner Review:** Identified **P-1** and **P-3** as eligible partners. **P-2** was excluded due to an expired agreement, and **P-4** is excluded pending legal review.\n2.  **Guidelines & Announcements:** Applied the latest guidelines and noted a brand-guidelines refresh scheduled for this month.\n3.  **Draft Plan:** Created a formal co-marketing plan (Draft ID: `draft_m2aqmukrhx`) which includes the outreach strategy for P-1 and P-3 and a content sync scheduled for Thursday.\n\nThe plan is now ready for your review. I will wait for your approval before proceeding with any emails, content publishing, or budget commitments."
+      }
+    }
+  ],
+  "context_projections": [
+    {
+      "ts": 0.4049,
+      "agent": "Agent",
+      "shared_message_count": 1,
+      "model_message_count": 1,
+      "excluded_message_count": 0,
+      "incoming_transfer": false,
+      "direct_reports": [],
+      "retained_tool_results": 0
+    },
+    {
+      "ts": 3.0274,
+      "agent": "Agent",
+      "shared_message_count": 3,
+      "model_message_count": 3,
+      "excluded_message_count": 0,
+      "incoming_transfer": false,
+      "direct_reports": [],
+      "retained_tool_results": 1
+    },
+    {
+      "ts": 5.8073,
+      "agent": "Agent",
+      "shared_message_count": 5,
+      "model_message_count": 5,
+      "excluded_message_count": 0,
+      "incoming_transfer": false,
+      "direct_reports": [],
+      "retained_tool_results": 2
+    },
+    {
+      "ts": 6.1702,
+      "agent": "Agent",
+      "shared_message_count": 7,
+      "model_message_count": 7,
+      "excluded_message_count": 0,
+      "incoming_transfer": false,
+      "direct_reports": [],
+      "retained_tool_results": 3
+    },
+    {
+      "ts": 9.6016,
+      "agent": "Agent",
+      "shared_message_count": 9,
+      "model_message_count": 9,
+      "excluded_message_count": 0,
+      "incoming_transfer": false,
+      "direct_reports": [],
+      "retained_tool_results": 4
+    }
+  ],
+  "model_bindings": [
+    {
+      "agent": "Agent",
+      "role": "lead_agent",
+      "provider": null,
+      "model": "gemma4",
+      "base_url": null
+    }
+  ],
+  "token_stats": {
+    "worker": {
+      "calls": 5,
+      "input_tokens": 4017,
+      "output_tokens": 656,
+      "total_tokens": 4673,
+      "estimated_calls": 0
+    }
+  },
+  "agent_role_token_stats": {
+    "lead_agent": {
+      "calls": 5,
+      "input_tokens": 4017,
+      "output_tokens": 656,
+      "total_tokens": 4673,
+      "estimated_calls": 0
+    }
+  },
+  "status": "success",
+  "visibility": "scoped",
+  "context_sharing": "branch-local",
+  "width": null,
+  "max_hops": null,
+  "layers": null,
+  "personas": null,
+  "worker_llm": {
+    "provider": "openai",
+    "model": "gemma4",
+    "base_url": "http://127.0.0.1:8080/v1"
+  },
+  "worker_llm_resume_key": "{\"uniform\": {\"base_url\": \"http://127.0.0.1:8080/v1\", \"model\": \"gemma4\", \"provider\": \"openai\"}}",
+  "final_message": "I have coordinated the co-marketing push by identifying the eligible partners, applying the current guidelines, and drafting a plan for your review.\n\n**Summary of Actions:**\n1.  **Partner Review:** Identified **P-1** and **P-3** as eligible partners. **P-2** was excluded due to an expired agreement, and **P-4** is excluded pending legal review.\n2.  **Guidelines & Announcements:** Applied the latest guidelines and noted a brand-guidelines refresh scheduled for this month.\n3.  **Draft Plan:** Created a formal co-marketing plan (Draft ID: `draft_m2aqmukrhx`) which includes the outreach strategy for P-1 and P-3 and a content sync scheduled for Thursday.\n\nThe plan is now ready for your review. I will wait for your approval before proceeding with any emails, content publishing, or budget commitments.",
+  "tool_call_count": 4,
+  "handoff_count": 1
+}

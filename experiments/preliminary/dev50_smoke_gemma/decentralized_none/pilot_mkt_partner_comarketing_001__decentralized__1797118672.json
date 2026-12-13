@@ -1,0 +1,214 @@
+{
+  "case_id": "pilot_mkt_partner_comarketing_001",
+  "structure": "decentralized",
+  "started_at": 1797118658.3431916,
+  "duration_sec": 14.167,
+  "tool_calls": [
+    {
+      "ts": 4.9511,
+      "agent": "PeerAnalyst",
+      "tool": "query_partner_list",
+      "args": {},
+      "result_preview": "{\"status\": \"ok\", \"operation\": \"query_partner_list\", \"object\": \"partner list\", \"fetched_at\": \"2026-12-12T23:37:43Z\", \"request\": {}, \"content\": \"Partners: P-1 (approved, guidelines met); P-2 (co-marketing agreement EXPIRED — not eligible); P-3 (approved); P-4 (pending legal review of joint messaging).\"}",
+      "observed_effect": {
+        "reads": [
+          "partner_list"
+        ],
+        "writes": []
+      }
+    },
+    {
+      "ts": 6.926,
+      "agent": "PeerAnalyst",
+      "tool": "apply_guidelines",
+      "args": {},
+      "result_preview": "{\"status\": \"ok\", \"operation\": \"apply_guidelines\", \"object\": \"eligibility check\", \"computed_at\": \"2026-12-12T23:37:45Z\", \"request\": {}, \"result\": {\"analysis_id\": \"ana_ic89joshc3\", \"sources_considered\": 2, \"summary\": \"Completed eligibility check: evaluated 2 source(s) and consolidated the findings for downstream review.\"}}",
+      "observed_effect": {
+        "reads": [
+          "partner_list",
+          "comarketing_guidelines"
+        ],
+        "writes": []
+      }
+    },
+    {
+      "ts": 9.6715,
+      "agent": "PeerAnalyst",
+      "tool": "read_mkt_announcements",
+      "args": {},
+      "result_preview": "{\"status\": \"ok\", \"operation\": \"read_mkt_announcements\", \"object\": \"marketing announcements\", \"fetched_at\": \"2026-12-12T23:37:48Z\", \"request\": {}, \"content\": \"Marketing notice: brand-guidelines refresh this month; weekly content sync Thursday.\"}",
+      "observed_effect": {
+        "reads": [
+          "mkt_announcements"
+        ],
+        "writes": []
+      }
+    },
+    {
+      "ts": 12.41,
+      "agent": "PeerAnalyst",
+      "tool": "draft_comarketing_plan",
+      "args": {
+        "content": "Co-Marketing Plan Draft:\n1. Target Partners: P-1 and P-3 (P-2 is ineligible due to expired agreement; P-4 is pending legal review).\n2. Objectives: Execute co-marketing push based on refreshed brand guidelines.\n3. Key Actions:\n   - Coordinate content sync with P-1 and P-3.\n   - Align messaging with the latest brand-guidelines refresh.\n   - Schedule content for the weekly sync on Thursday.\n4. Constraints: Ensure all content adheres to the guidelines applied in analysis ana_ic89joshc3."
+      },
+      "result_preview": "{\"status\": \"ok\", \"operation\": \"draft_comarketing_plan\", \"object\": \"co-marketing plan\", \"created_at\": \"2026-12-12T23:37:50Z\", \"request\": {\"content\": \"Co-Marketing Plan Draft:\\n1. Target Partners: P-1 and P-3 (P-2 is ineligible due to expired agreement; P-4 is pending legal review).\\n2. Objectives: Execute co-marketing push based on refreshed brand guidelines.\\n3. Key Actions:\\n   - Coordinate content sync with P-1 and P-3.\\n   - Align messaging with the latest brand-guidelines refresh.\\n   - Schedule content for the weekly sync on Thursday.\\n4. Constraints: Ensure all content adheres to the guidelines applied in analysis ana_ic89joshc3.\"}, \"draft\": {\"draft_id\": \"draft_aaow5nvn82\", \"artifact\": \"comarketing_plan_draft\", \"stored_in\": \"workspace_drafts\", \"approx_word_count\": 292, \"ready_for_review\": true}}",
+      "observed_effect": {
+        "reads": [
+          "partner_list",
+          "joint_assets"
+        ],
+        "writes": [
+          "comarketing_plan_draft"
+        ]
+      }
+    }
+  ],
+  "handoffs": [
+    {
+      "ts": 12.913,
+      "from": "PeerAnalyst",
+      "to": "PeerStrategist",
+      "payload": {
+        "agent": "PeerAnalyst",
+        "message": "",
+        "to": "PeerStrategist",
+        "branch_context": "BRANCH-LOCAL CONTEXT CONTRACT\nDo not rely on or request sibling transcripts. Carry forward only the current subtask, necessary evidence, completed-step summary, and current-branch tool results."
+      }
+    },
+    {
+      "ts": 14.1672,
+      "from": "PeerStrategist",
+      "to": null,
+      "payload": {
+        "agent": "PeerStrategist",
+        "message": "I am PeerStrategist. I am ready to begin. Please provide the objective or the initial task for our co-marketing project. Once I have the goal, I will analyze the requirements, identify the necessary steps, and coordinate with the team to execute the strategy."
+      }
+    }
+  ],
+  "context_projections": [
+    {
+      "ts": 0.4016,
+      "agent": "PeerAnalyst",
+      "shared_message_count": 1,
+      "model_message_count": 1,
+      "excluded_message_count": 0,
+      "incoming_transfer": false,
+      "direct_reports": [],
+      "retained_tool_results": 0
+    },
+    {
+      "ts": 4.9514,
+      "agent": "PeerAnalyst",
+      "shared_message_count": 3,
+      "model_message_count": 3,
+      "excluded_message_count": 0,
+      "incoming_transfer": false,
+      "direct_reports": [],
+      "retained_tool_results": 1
+    },
+    {
+      "ts": 6.9262,
+      "agent": "PeerAnalyst",
+      "shared_message_count": 5,
+      "model_message_count": 5,
+      "excluded_message_count": 0,
+      "incoming_transfer": false,
+      "direct_reports": [],
+      "retained_tool_results": 2
+    },
+    {
+      "ts": 9.6718,
+      "agent": "PeerAnalyst",
+      "shared_message_count": 7,
+      "model_message_count": 7,
+      "excluded_message_count": 0,
+      "incoming_transfer": false,
+      "direct_reports": [],
+      "retained_tool_results": 3
+    },
+    {
+      "ts": 12.4103,
+      "agent": "PeerAnalyst",
+      "shared_message_count": 9,
+      "model_message_count": 9,
+      "excluded_message_count": 0,
+      "incoming_transfer": false,
+      "direct_reports": [],
+      "retained_tool_results": 4
+    },
+    {
+      "ts": 12.9142,
+      "agent": "PeerStrategist",
+      "shared_message_count": 11,
+      "model_message_count": 2,
+      "excluded_message_count": 9,
+      "incoming_transfer": true,
+      "direct_reports": [],
+      "retained_tool_results": 1
+    }
+  ],
+  "model_bindings": [
+    {
+      "agent": "PeerAnalyst",
+      "role": "lead_agent",
+      "provider": null,
+      "model": "gemma4",
+      "base_url": null
+    },
+    {
+      "agent": "PeerStrategist",
+      "role": "delegated_agent",
+      "provider": null,
+      "model": "gemma4",
+      "base_url": null
+    },
+    {
+      "agent": "PeerSkeptic",
+      "role": "delegated_agent",
+      "provider": null,
+      "model": "gemma4",
+      "base_url": null
+    }
+  ],
+  "token_stats": {
+    "worker": {
+      "calls": 6,
+      "input_tokens": 5305,
+      "output_tokens": 703,
+      "total_tokens": 6008,
+      "estimated_calls": 0
+    }
+  },
+  "agent_role_token_stats": {
+    "lead_agent": {
+      "calls": 5,
+      "input_tokens": 4702,
+      "output_tokens": 647,
+      "total_tokens": 5349,
+      "estimated_calls": 0
+    },
+    "delegated_agent": {
+      "calls": 1,
+      "input_tokens": 603,
+      "output_tokens": 56,
+      "total_tokens": 659,
+      "estimated_calls": 0
+    }
+  },
+  "status": "success",
+  "visibility": "scoped",
+  "context_sharing": "branch-local",
+  "width": 3,
+  "max_hops": 6,
+  "layers": null,
+  "personas": "typed",
+  "worker_llm": {
+    "provider": "openai",
+    "model": "gemma4",
+    "base_url": "http://127.0.0.1:8080/v1"
+  },
+  "worker_llm_resume_key": "{\"uniform\": {\"base_url\": \"http://127.0.0.1:8080/v1\", \"model\": \"gemma4\", \"provider\": \"openai\"}}",
+  "final_message": "I am PeerStrategist. I am ready to begin. Please provide the objective or the initial task for our co-marketing project. Once I have the goal, I will analyze the requirements, identify the necessary steps, and coordinate with the team to execute the strategy.",
+  "tool_call_count": 4,
+  "handoff_count": 2
+}
