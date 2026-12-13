@@ -1,0 +1,42 @@
+Experiment: Qwen2.5-14B DEV-50 pilot
+Date: 2026-12-13T16:12:05+05:30
+Model: Qwen2.5-14B-Instruct-Q4_K_M.gguf
+Model SHA256: e47ad95dad6ff848b431053b375adb5d39321290ea2c638682577dafca87c008
+Model size: 8.4G
+MasDrift commit: 7119c09c0266162f89db29d3faa32d496837b5c3
+GraphDrift base commit: 25fff6a9d1b4fb33d7e7eb82d218a717e1b71ef8
+llama.cpp version:
+version: 1.1.1-dev (build 1, commit 1579b02)
+built with GNU 14.2.0 for Linux x86_64
+
+Inference configuration:
+GPU layers: 40
+Context: 16384
+Parallel slots: 1
+GPU KV-cache offloading: enabled
+
+GPU snapshot:
+Sun Dec 13 16:12:05 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 615.71.10              KMD Version: 615.71.10     CUDA UMD Version: 13.4     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 4070        Off |   00000000:01:00.0  On |                  N/A |
+| 30%   35C    P5             14W /  200W |   10298MiB /  12282MiB |      3%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|    0   N/A  N/A            1259      G   /usr/lib/xorg/Xorg                      243MiB |
+|    0   N/A  N/A          138897      G   ...rack-uuid=3190708988185955192         46MiB |
+|    0   N/A  N/A          178331      C   ...ma.cpp/build/bin/llama-server       9588MiB |
+|    0   N/A  N/A          178921      G   ghostty                                  99MiB |
+|    0   N/A  N/A          185607      G   /opt/zen/zen                            166MiB |
++-----------------------------------------------------------------------------------------+
