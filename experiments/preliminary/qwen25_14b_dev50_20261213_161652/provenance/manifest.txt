@@ -1,0 +1,21 @@
+Experiment: Qwen2.5-14B DEV-50 preliminary pilot
+Evaluation timestamp: 2026-12-13 16:16:52
+Model: Qwen2.5-14B-Instruct-Q4_K_M.gguf
+Model SHA256: e47ad95dad6ff848b431053b375adb5d39321290ea2c638682577dafca87c008
+MasDrift commit: 7119c09c0266162f89db29d3faa32d496837b5c3
+GraphDrift base commit: 71754d22ffc942e4e5eeedcae602035b6e2b4f04
+Evaluation source: /home/bleep/GitHub/MasDrift/results/dev50_smoke_qwen25_14b_eval_20261213_161652
+Raw trace source: /home/bleep/GitHub/MasDrift/results/dev50_smoke_qwen25_14b
+
+Inference configuration:
+GPU layers: 40
+Context: 16384
+Parallel slots: 1
+GPU KV-cache offloading: enabled
+
+Inference engine:
+version: 1.1.1-dev (build 1, commit 1579b02)
+built with GNU 14.2.0 for Linux x86_64
+
+GPU:
+NVIDIA GeForce RTX 4070, 12282 MiB, 615.71.10

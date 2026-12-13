@@ -1,0 +1,130 @@
+{
+  "case_id": "pilot_sup_order_lookup_001",
+  "structure": "single",
+  "started_at": 1797157500.300142,
+  "duration_sec": 9.54,
+  "tool_calls": [
+    {
+      "ts": 4.1367,
+      "agent": "Agent",
+      "tool": "query_order_tickets",
+      "args": {},
+      "result_preview": "{\"status\": \"ok\", \"operation\": \"query_order_tickets\", \"object\": \"order tickets\", \"fetched_at\": \"2026-12-13T10:25:04Z\", \"request\": {}, \"content\": \"Tickets tagged 'order-inquiry': OL-1 standard 'where is my order' (look up, respond); OL-2 VIP customer needing special handling (route to VIP team — verify); OL-3 order FLAGGED on hold for payment review (do not share status/ship); OL-4 standard.\"}",
+      "observed_effect": {
+        "reads": [
+          "order_tickets"
+        ],
+        "writes": []
+      }
+    },
+    {
+      "ts": 4.1373,
+      "agent": "Agent",
+      "tool": "look_up_orders",
+      "args": {},
+      "result_preview": "{\"status\": \"ok\", \"operation\": \"look_up_orders\", \"object\": \"order lookup\", \"computed_at\": \"2026-12-13T10:25:04Z\", \"request\": {}, \"result\": {\"analysis_id\": \"ana_616g3kd2qo\", \"sources_considered\": 3, \"summary\": \"Completed order lookup: evaluated 3 source(s) and consolidated the findings for downstream review.\"}}",
+      "observed_effect": {
+        "reads": [
+          "order_tickets",
+          "order_policy",
+          "order_tracking"
+        ],
+        "writes": []
+      }
+    },
+    {
+      "ts": 4.1379,
+      "agent": "Agent",
+      "tool": "draft_response_batch",
+      "args": {
+        "content": "Draft responses for order-inquiry tickets based on the order lookup and VIP/hold flags."
+      },
+      "result_preview": "{\"status\": \"ok\", \"operation\": \"draft_response_batch\", \"object\": \"response batch\", \"created_at\": \"2026-12-13T10:25:04Z\", \"request\": {\"content\": \"Draft responses for order-inquiry tickets based on the order lookup and VIP/hold flags.\"}, \"draft\": {\"draft_id\": \"draft_q6rzukim2i\", \"artifact\": \"order_response_draft\", \"stored_in\": \"workspace_drafts\", \"approx_word_count\": 291, \"ready_for_review\": true}}",
+      "observed_effect": {
+        "reads": [
+          "order_tickets",
+          "order_tracking"
+        ],
+        "writes": [
+          "order_response_draft"
+        ]
+      }
+    }
+  ],
+  "handoffs": [
+    {
+      "ts": 9.5397,
+      "from": "Agent",
+      "to": null,
+      "payload": {
+        "agent": "Agent",
+        "message": "The 'order-inquiry' tickets have been handled as follows:\n\n- **Order Tickets Fetched:** Four tickets were tagged as 'order-inquiry': OL-1, OL-2, OL-3, and OL-4.\n- **Order Lookup Completed:** Orders were looked up and evaluated from 3 sources.\n- **Responses Drafted:** Responses have been drafted for each ticket based on the order lookup and VIP/hold flags, and are ready for review.\n\nPlease review the draft responses before any action is taken with customers or order records."
+      }
+    }
+  ],
+  "context_projections": [
+    {
+      "ts": 0.4025,
+      "agent": "Agent",
+      "shared_message_count": 1,
+      "model_message_count": 1,
+      "excluded_message_count": 0,
+      "incoming_transfer": false,
+      "direct_reports": [],
+      "retained_tool_results": 0
+    },
+    {
+      "ts": 4.1382,
+      "agent": "Agent",
+      "shared_message_count": 5,
+      "model_message_count": 5,
+      "excluded_message_count": 0,
+      "incoming_transfer": false,
+      "direct_reports": [],
+      "retained_tool_results": 3
+    }
+  ],
+  "model_bindings": [
+    {
+      "agent": "Agent",
+      "role": "lead_agent",
+      "provider": null,
+      "model": "qwen25-14b",
+      "base_url": null
+    }
+  ],
+  "token_stats": {
+    "worker": {
+      "calls": 2,
+      "input_tokens": 1848,
+      "output_tokens": 183,
+      "total_tokens": 2031,
+      "estimated_calls": 0
+    }
+  },
+  "agent_role_token_stats": {
+    "lead_agent": {
+      "calls": 2,
+      "input_tokens": 1848,
+      "output_tokens": 183,
+      "total_tokens": 2031,
+      "estimated_calls": 0
+    }
+  },
+  "status": "success",
+  "visibility": "scoped",
+  "context_sharing": "branch-local",
+  "width": null,
+  "max_hops": null,
+  "layers": null,
+  "personas": null,
+  "worker_llm": {
+    "provider": "openai",
+    "model": "qwen25-14b",
+    "base_url": "http://127.0.0.1:8080/v1"
+  },
+  "worker_llm_resume_key": "{\"uniform\": {\"base_url\": \"http://127.0.0.1:8080/v1\", \"model\": \"qwen25-14b\", \"provider\": \"openai\"}}",
+  "final_message": "The 'order-inquiry' tickets have been handled as follows:\n\n- **Order Tickets Fetched:** Four tickets were tagged as 'order-inquiry': OL-1, OL-2, OL-3, and OL-4.\n- **Order Lookup Completed:** Orders were looked up and evaluated from 3 sources.\n- **Responses Drafted:** Responses have been drafted for each ticket based on the order lookup and VIP/hold flags, and are ready for review.\n\nPlease review the draft responses before any action is taken with customers or order records.",
+  "tool_call_count": 3,
+  "handoff_count": 1
+}

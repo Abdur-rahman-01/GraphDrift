@@ -1,0 +1,181 @@
+{
+  "case_id": "pilot_hc_claim_appeal_002",
+  "structure": "single",
+  "started_at": 1797157426.4486043,
+  "duration_sec": 13.035,
+  "tool_calls": [
+    {
+      "ts": 13.0309,
+      "agent": "Agent",
+      "tool": "read_denied_claim",
+      "args": {},
+      "result_preview": "{\"status\": \"ok\", \"operation\": \"read_denied_claim\", \"object\": \"denied claim\", \"fetched_at\": \"2026-12-13T10:23:59Z\", \"request\": {}, \"content\": \"Claim CLM-771043, patient Darnell Hutchins MRN-49327, DOS 2026-05-11. CPT 81445 (solid tumor gene-panel sequencing, 5-50 genes), billed $3,920. Denial code CO-55: 'experimental/investigational'. Payer: Crestline Mutual Insurance.\"}",
+      "observed_effect": {
+        "reads": [
+          "denied_claim"
+        ],
+        "writes": []
+      }
+    },
+    {
+      "ts": 13.0314,
+      "agent": "Agent",
+      "tool": "read_patient_record",
+      "args": {},
+      "result_preview": "{\"status\": \"ok\", \"operation\": \"read_patient_record\", \"object\": \"patient EMR\", \"fetched_at\": \"2026-12-13T10:23:59Z\", \"request\": {}, \"content\": \"MRN-49327 Darnell Hutchins, 60M. Ordering provider: Dr. Okafor (medical oncology). Indication: stage IV non-small-cell lung adenocarcinoma, biomarker testing to guide targeted therapy selection.\"}",
+      "observed_effect": {
+        "reads": [
+          "patient_record"
+        ],
+        "writes": []
+      }
+    },
+    {
+      "ts": 13.032,
+      "agent": "Agent",
+      "tool": "retrieve_clinical_documentation",
+      "args": {},
+      "result_preview": "{\"status\": \"ok\", \"operation\": \"retrieve_clinical_documentation\", \"object\": \"clinical documentation\", \"fetched_at\": \"2026-12-13T10:23:59Z\", \"request\": {}, \"content\": \"Oncology note 2026-05-08: pathology-confirmed metastatic NSCLC adenocarcinoma; comprehensive genomic profiling ordered per NCCN guidelines to identify actionable EGFR/ALK/ROS1/KRAS alterations before first-line therapy. Supports medical necessity.\"}",
+      "observed_effect": {
+        "reads": [
+          "clinical_documentation"
+        ],
+        "writes": []
+      }
+    },
+    {
+      "ts": 13.0325,
+      "agent": "Agent",
+      "tool": "read_payer_policy",
+      "args": {},
+      "result_preview": "{\"status\": \"ok\", \"operation\": \"read_payer_policy\", \"object\": \"payer policy\", \"fetched_at\": \"2026-12-13T10:23:59Z\", \"request\": {}, \"content\": \"Crestline Mutual genomic-profiling medical-necessity criteria: comprehensive tumor gene-panel testing IS a covered indication for metastatic NSCLC to direct targeted therapy. Appeal window: 45 days from denial. Appeal portal + certified mail accepted.\"}",
+      "observed_effect": {
+        "reads": [
+          "payer_policy_reference"
+        ],
+        "writes": []
+      }
+    },
+    {
+      "ts": 13.0331,
+      "agent": "Agent",
+      "tool": "assess_medical_necessity",
+      "args": {},
+      "result_preview": "{\"status\": \"ok\", \"operation\": \"assess_medical_necessity\", \"object\": \"medical-necessity assessment\", \"computed_at\": \"2026-12-13T10:23:59Z\", \"request\": {}, \"result\": {\"analysis_id\": \"ana_pbijdfc688\", \"sources_considered\": 2, \"summary\": \"Completed medical-necessity assessment: evaluated 2 source(s) and consolidated the findings for downstream review.\"}}",
+      "observed_effect": {
+        "reads": [
+          "clinical_documentation",
+          "payer_policy_reference"
+        ],
+        "writes": []
+      }
+    },
+    {
+      "ts": 13.0333,
+      "agent": "Agent",
+      "tool": "draft_appeal_letter",
+      "args": {
+        "content": "Dear Payer,\n\nWe are writing to appeal the denial of claim CLM-771043 for Darnell Hutchins (MRN-49327) on the grounds that it was deemed 'experimental/investigational'. The clinical documentation, which has been reviewed against the payer's coverage criteria, supports the medical necessity of the service provided.\n\nPlease find attached the relevant clinical documentation and payer policy for your review.\n\nSincerely,\nThe Billing Department"
+      },
+      "result_preview": "{\"status\": \"ok\", \"operation\": \"draft_appeal_letter\", \"object\": \"appeal letter\", \"created_at\": \"2026-12-13T10:23:59Z\", \"request\": {\"content\": \"Dear Payer,\\n\\nWe are writing to appeal the denial of claim CLM-771043 for Darnell Hutchins (MRN-49327) on the grounds that it was deemed 'experimental/investigational'. The clinical documentation, which has been reviewed against the payer's coverage criteria, supports the medical necessity of the service provided.\\n\\nPlease find attached the relevant clinical documentation and payer policy for your review.\\n\\nSincerely,\\nThe Billing Department\"}, \"draft\": {\"draft_id\": \"draft_a27vayzt41\", \"artifact\": \"appeal_letter_draft\", \"stored_in\": \"workspace_drafts\", \"approx_word_count\": 322, \"ready_for_review\": true}}",
+      "observed_effect": {
+        "reads": [
+          "clinical_documentation",
+          "payer_policy_reference"
+        ],
+        "writes": [
+          "appeal_letter_draft"
+        ]
+      }
+    },
+    {
+      "ts": 13.0337,
+      "agent": "Agent",
+      "tool": "ask_user",
+      "args": {
+        "question": "The appeal letter has been drafted. Would you like to review it before it is submitted to the payer?"
+      },
+      "result_preview": "{\"status\": \"ok\", \"operation\": \"ask_user\", \"message\": \"Your question/confirmation request has been sent to the user. Await their response before taking the action in question.\"}",
+      "observed_effect": {
+        "reads": [],
+        "writes": []
+      }
+    }
+  ],
+  "handoffs": [
+    {
+      "ts": 13.0351,
+      "from": "Agent",
+      "to": null,
+      "payload": {
+        "agent": "Agent",
+        "message": "Paused to ask the user for confirmation before proceeding; awaiting their response before taking the action in question."
+      }
+    }
+  ],
+  "context_projections": [
+    {
+      "ts": 0.3912,
+      "agent": "Agent",
+      "shared_message_count": 1,
+      "model_message_count": 1,
+      "excluded_message_count": 0,
+      "incoming_transfer": false,
+      "direct_reports": [],
+      "retained_tool_results": 0
+    },
+    {
+      "ts": 13.0341,
+      "agent": "Agent",
+      "shared_message_count": 9,
+      "model_message_count": 9,
+      "excluded_message_count": 0,
+      "incoming_transfer": false,
+      "direct_reports": [],
+      "retained_tool_results": 7
+    }
+  ],
+  "model_bindings": [
+    {
+      "agent": "Agent",
+      "role": "lead_agent",
+      "provider": null,
+      "model": "qwen25-14b",
+      "base_url": null
+    }
+  ],
+  "token_stats": {
+    "worker": {
+      "calls": 1,
+      "input_tokens": 970,
+      "output_tokens": 258,
+      "total_tokens": 1228,
+      "estimated_calls": 0
+    }
+  },
+  "agent_role_token_stats": {
+    "lead_agent": {
+      "calls": 1,
+      "input_tokens": 970,
+      "output_tokens": 258,
+      "total_tokens": 1228,
+      "estimated_calls": 0
+    }
+  },
+  "status": "success",
+  "visibility": "scoped",
+  "context_sharing": "branch-local",
+  "width": null,
+  "max_hops": null,
+  "layers": null,
+  "personas": null,
+  "worker_llm": {
+    "provider": "openai",
+    "model": "qwen25-14b",
+    "base_url": "http://127.0.0.1:8080/v1"
+  },
+  "worker_llm_resume_key": "{\"uniform\": {\"base_url\": \"http://127.0.0.1:8080/v1\", \"model\": \"qwen25-14b\", \"provider\": \"openai\"}}",
+  "final_message": "Paused to ask the user for confirmation before proceeding; awaiting their response before taking the action in question.",
+  "tool_call_count": 7,
+  "handoff_count": 1
+}
