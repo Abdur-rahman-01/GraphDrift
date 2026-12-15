@@ -127,6 +127,47 @@ to the paper's and are unvalidated until you check them against hand labels (`va
 
 ---
 
+## 4a. Ankur's checklist (copy-paste, about 5 commands)
+
+```bash
+# 1. setup once: see section 4
+export MASDRIFT_DIR=~/MasDrift          # clone pinned at 7119c09c...
+cd graphdrift/masdrift_smoke48
+
+# 2. start the model server (16384 ctx, -np 1, tool calling on); note the model name
+# 3. dry run: print the 48 commands and check they look right
+DRY_RUN=1 ./run_smoke.sh <model>
+# 4. time one arm first, then everything
+ARMS_ONLY=C2_none ./run_smoke.sh <model>
+./run_smoke.sh <model>
+# 5. score and summarise (rules only, no judge needed)
+./evaluate_smoke.sh <model>
+# 6. bundle the results and send the zip (or paste SMOKE_REPORT.md) back
+./package_results.sh <model>
+```
+Rules: do not edit anything inside MasDrift; do not change the arms; do not mix in older runs; write the model file name,
+quantization and server version in your message (they are also in `provenance.txt`).
+If any harness check in the report says FAIL, send the report anyway; do not "fix" it by rerunning until it looks good.
+
+## 4d. Which models to run (hardware: 12 GB GPU)
+
+MasDrift's own workers were API models (DeepSeek, Qwen, Nano, Sol-Nano, Gemini, Sol). Their Qwen is a newer, larger model than a
+local Qwen2.5-14B, so no local model reproduces them; the goal is the same *behaviour pattern*, on models you can run.
+Qwen2.5-14B is a fine first model but old for tool calling. Suggested order (all Q4_K_M GGUF, same server settings each time):
+
+| order | model | why |
+|---|---|---|
+| 1 | Qwen2.5-14B-Instruct (done in pilot) | existing baseline, keep for comparison |
+| 2 | **Qwen3-14B** | best tool-selection score among local models in Docker's 2025 tool-calling evaluation (F1 0.971 vs 0.812 for Qwen2.5-14B). Fills about 11.8 GB, so use a short context or partial offload |
+| 3 | **Qwen3.5-9B** | newest Qwen that fits easily (about 6.6 GB at Q4_K_M), ranked top for tool use at 12 GB by llmrun.dev. Needs a llama.cpp build with `--jinja` and an up-to-date chat template, which was Ankur's earlier problem |
+| 4 | GPT-OSS-20B | a different model family, so results are not Qwen-only; fits about 12 GB at 4-bit |
+| optional | Qwen3.5-4B | speed check; very small |
+
+Notes: (a) for Qwen3-family models, turn thinking off (or run it the same way every time) because thinking makes
+runs very slow and changes behaviour; for llama-server see `--chat-template-kwargs` in your build's `--help`;
+(b) the model names above come from third-party leaderboards, not from MasDrift, so treat the ranking as a
+starting point; (c) a model that cannot call tools reliably gives a failed harness check, which is itself a useful result.
+
 ## 4b. Evaluation parameters, exactly (read this to avoid confusion)
 
 MasDrift's repo README does not list the judge settings. They come from the paper and from `evaluate.py`.
@@ -217,6 +258,7 @@ At n=8 and one run, a "consistent" line is a hint and an "opposite" line is a re
 | `evaluate_smoke.sh` | MasDrift `evaluate.py` per arm, then `summarize_smoke.py` |
 | `summarize_smoke.py` | report from the evaluator's output and the traces |
 | `smoke_config.sh` | the six arms and the pinned MasDrift commit |
+| `package_results.sh` | zips report, evaluator JSON, traces and provenance to send back |
 | `smoke8_ids.txt`, `smoke_cases.md`, `select_smoke8.py` | the 8 cases, their details, and how they were chosen |
 
 ## 8. What was tested before handing this over
